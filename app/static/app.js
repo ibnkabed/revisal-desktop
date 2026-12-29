@@ -114,20 +114,23 @@ function bankPage(track, p) {
 }
 const lang = t => /[\u0600-\u06ff]/.test(t) ? "rtl" : "ltr";
 const line = (t, c = "") => `<div class="${c}${lang(t) === "ltr" && /[A-Za-z]{3}/.test(t) ? " en" : ""}" dir="${lang(t)}">${rich(t)}</div>`;
-// A formula with Latin digits or letters is read from the left also inside an Arabic sentence (9 / 3 would show as 3 / 9),
-// and a power written with ^ is raised.
-const FORMULA = /(?:[A-Za-z0-9√∛∫π(\[|]|[-−+](?=[A-Za-z0-9(√]))(?:[A-Za-z0-9√∛∫∞πθλµμΩΔ()\[\]|−+\-*×÷·=<>≤≥≠^°%\/ ²³¹⁰⁴-⁹⁻⁺ⁿ₀-₉]|(?<=\d)[.,:](?=\d))*/g;
+// A formula with Latin digits or letters is read from the left also inside an Arabic sentence (9 / 3 would show as 3 / 9, and
+// a reaction A → B as B → A), and a power written with ^ is raised. A point, vector, set or matrix is one piece with its commas.
+// The arrow ← stays outside: the banks write it between items read from the right.
+const LIST = /[(\[⟨{](?=[^()\[\]⟨⟩{}]*[,،;]|[\[(])(?:[^()\[\]⟨⟩{}\u0600-\u060b\u060d-\u06ff←]|[(\[⟨{][^()\[\]⟨⟩{}\u0600-\u060b\u060d-\u06ff←]*[)\]⟩}])*[)\]⟩}]|\|[^|\u0600-\u06ff←]*;[^|\u0600-\u06ff←]*\|/.source;
+const FORMULA = new RegExp("(?:" + LIST + "|" + /[A-Za-z0-9√∛∜∫∑Σπσα∠~ℓ(\[|]|[²³¹⁰⁴-⁹₀-₉]+(?=[A-Za-z√])|[-−+](?=[A-Za-z0-9(√])/.source + ")(?:" + LIST + "|" +
+  /[A-Za-z0-9√∛∜∫∑Σ∞πθλµμσαΩΔ∠∘≅∥→⇌~ℓ′`_()\[\]|−+\-*×÷·=<>≤≥≠^°%\/ ²³¹⁰⁴-⁹⁻⁺ⁿ₀-₉₋ₓᵢᵣᴬ\u200e]|(?<=\d)[.,:](?=\d)/.source + ")*", "g");
+function piece(run) {
+  const open = [], lone = [];
+  for (let i = 0; i < run.length; i++) { if ("([".includes(run[i])) open.push(i); else if (")]".includes(run[i]) && open.pop() == null) lone.push(i); }
+  const cut = Math.min(...open, ...lone);                                     // a bracket whose partner is outside stays outside
+  if (cut < Infinity) return piece(run.slice(0, cut)) + run[cut] + piece(run.slice(cut + 1));
+  const f = run.replace(/[ =<>≤≥≠+\-−*×÷·^\/→⇌]+$/, "").replace(/^(?:[ =<>≤≥≠+×÷*·^\/→⇌]|[-−]\s)+/, ""), at = run.indexOf(f);
+  return /[A-Za-z0-9]/.test(f) && /[-−+*×÷=<>≤≥≠^√∛∜∫∑Σ∠∘≅∥→⇌′`_\/|⟨{]|[(\[].*[,،;]/.test(f) ? run.slice(0, at) + "\u0001" + f + "\u0002" + run.slice(at + f.length) : run;
+}
 function rich(t) {
-  t = t.replace(FORMULA, run => {
-    let a = 0, b = run.length, open = [];
-    const lone = new Set();
-    for (let i = 0; i < run.length; i++) { if ("([".includes(run[i])) open.push(i); else if (")]".includes(run[i]) && open.pop() == null) lone.add(i); }
-    open.forEach(i => lone.add(i));
-    if (lone.size) { b = Math.min(...lone); }                                 // up to a bracket whose partner is outside
-    while (b > a && /[ =<>≤≥≠+\-−*×÷·^\/]/.test(run[b - 1])) b--;
-    const f = run.slice(a, b);
-    return /[A-Za-z0-9]/.test(f) && /[-−+*×÷=<>≤≥≠^√∛∫\/|]/.test(f) ? "\u0001" + f + "\u0002" + run.slice(b) : run;
-  });
+  // 10 + 2م stays as written: its last number belongs to the Arabic letter
+  t = t.replace(FORMULA, (run, at) => !/[A-Za-z]/.test(run) && /\d$/.test(run) && /[\u0621-\u064a]/.test(t[at + run.length] || "") ? run : piece(run));
   return esc(t).replace(/\^(?:\(([^()]*)\)|([\d٠-٩]+[A-Za-zء-ي]?|[A-Za-zء-ي]))/g, (_, group, one) => group != null ? `<sup><bdi dir="${lang(group)}">${group}</bdi></sup>` : `<sup>${one}</sup>`)
     .replaceAll("\u0001", `<bdi dir="ltr">`).replaceAll("\u0002", "</bdi>");
 }

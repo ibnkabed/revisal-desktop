@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 APP_NAME = "Revisal Desktop"
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 APP_ID = "IbnKabed.RevisalDesktop"
 REPO = "https://github.com/ibnkabed/revisal-desktop"
 
