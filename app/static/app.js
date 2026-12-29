@@ -117,22 +117,38 @@ const line = (t, c = "") => `<div class="${c}${lang(t) === "ltr" && /[A-Za-z]{3}
 // A formula with Latin digits or letters is read from the left also inside an Arabic sentence (9 / 3 would show as 3 / 9, and
 // a reaction A → B as B → A), and a power written with ^ is raised. A point, vector, set or matrix is one piece with its commas.
 // The arrow ← stays outside: the banks write it between items read from the right.
-const LIST = /[(\[⟨{](?=[^()\[\]⟨⟩{}]*[,،;]|[\[(])(?:[^()\[\]⟨⟩{}\u0600-\u060b\u060d-\u06ff←]|[(\[⟨{][^()\[\]⟨⟩{}\u0600-\u060b\u060d-\u06ff←]*[)\]⟩}])*[)\]⟩}]|\|[^|\u0600-\u06ff←]*;[^|\u0600-\u06ff←]*\|/.source;
-const FORMULA = new RegExp("(?:" + LIST + "|" + /[A-Za-z0-9√∛∜∫∑Σπσα∠~ℓ(\[|]|[²³¹⁰⁴-⁹₀-₉]+(?=[A-Za-z√])|[-−+](?=[A-Za-z0-9(√])/.source + ")(?:" + LIST + "|" +
-  /[A-Za-z0-9√∛∜∫∑Σ∞πθλµμσαΩΔ∠∘≅∥→⇌~ℓ′`_()\[\]|−+\-*×÷·=<>≤≥≠^°%\/ ²³¹⁰⁴-⁹⁻⁺ⁿ₀-₉₋ₓᵢᵣᴬ\u200e]|(?<=\d)[.,:](?=\d)/.source + ")*", "g");
-function piece(run) {
-  const open = [], lone = [];
-  for (let i = 0; i < run.length; i++) { if ("([".includes(run[i])) open.push(i); else if (")]".includes(run[i]) && open.pop() == null) lone.push(i); }
-  const cut = Math.min(...open, ...lone);                                     // a bracket whose partner is outside stays outside
-  if (cut < Infinity) return piece(run.slice(0, cut)) + run[cut] + piece(run.slice(cut + 1));
-  const f = run.replace(/[ =<>≤≥≠+\-−*×÷·^\/→⇌]+$/, "").replace(/^(?:[ =<>≤≥≠+×÷*·^\/→⇌]|[-−]\s)+/, ""), at = run.indexOf(f);
-  return /[A-Za-z0-9]/.test(f) && /[-−+*×÷=<>≤≥≠^√∛∜∫∑Σ∠∘≅∥→⇌′`_\/|⟨{]|[(\[].*[,،;]/.test(f) ? run.slice(0, at) + "\u0001" + f + "\u0002" + run.slice(at + f.length) : run;
+const FORMULA = {piece: /[⁻⁺][²³¹⁰⁴-⁹]+|(?:[(\[⟨\{](?=[^()\[\]⟨⟩\{\}]*[,،;]|[\[(])(?:[^()\[\]⟨⟩\{\}\n\u0600-\u060b\u060d-\u06ff←]|[(\[⟨\{][^()\[\]⟨⟩\{\}\n\u0600-\u060b\u060d-\u06ff←]*[)\]⟩\}])*[)\]⟩\}]|\|[^|\n\u0600-\u06ff←]*;[^|\n\u0600-\u06ff←]*\||[A-Za-z0-9½⅓⅔¼¾⅕-⅞√∛∜∫∑Σπσα∠~ℓ(\[|]|[²³¹⁰⁴-⁹₀-₉]+(?=[A-Za-z√])|[\-−+](?=[A-Za-z0-9(√]))(?:[(\[⟨\{](?=[^()\[\]⟨⟩\{\}]*[,،;]|[\[(])(?:[^()\[\]⟨⟩\{\}\n\u0600-\u060b\u060d-\u06ff←]|[(\[⟨\{][^()\[\]⟨⟩\{\}\n\u0600-\u060b\u060d-\u06ff←]*[)\]⟩\}])*[)\]⟩\}]|\|[^|\n\u0600-\u06ff←]*;[^|\n\u0600-\u06ff←]*\||[A-Za-z0-9√∛∜∫∑Σ∞πθλµμσαΩΔ∠∘≅∥→⇌~ℓ′`_)\]−+\-*×÷·=<>≤≥≠^°%\/ ²³¹⁰⁴-⁹⁻⁺ⁿ₀-₉₋ₓᵢᵣᴬ½⅓⅔¼¾⅕-⅞\u200e]+|[(\[|]|(?<=[0-9])[.,:](?=[0-9]))*/g, signs: /[\-−+*×÷=<>≤≥≠^√∛∜∫∑Σ∠∘≅∥→⇌′`_\/|⁺⁻ⁿ½⅓⅔¼¾⅕-⅞⟨\{]|°[CFK]|[(\[].*[,،;]/, lead: /^(?:[ =<>≤≥≠+×÷*·^\/→⇌]|[\-−]\s)+/, trail: /[ =<>≤≥≠+\-−*×÷·^\/→⇌]+$/, relation: /[=<>≤≥≠]/, letter: /(?:^|[^\u0621-\u064a])[\u0621-\u064a][²³¹⁰⁴-⁹]*$/, word: /[A-Za-z0-9½⅓⅔¼¾⅕-⅞²³¹⁰⁴-⁹]/,
+  signed: /([=<>≤≥≠×÷*·(] ?)([\-−+](?:[0-9]*√[0-9]+|[0-9]+[½⅓⅔¼¾⅕-⅞]|[0-9]+[⁻⁺][²³¹⁰⁴-⁹]+|[0-9]+(?:[.,][0-9]+)?))(?![0-9]*[\u0621-\u064a])|([0-9]*√[0-9]+|[0-9]+[½⅓⅔¼¾⅕-⅞]|[0-9]+[⁻⁺][²³¹⁰⁴-⁹]+)/g};
+// A run of numbers in an equation with Arabic letters is read from the right with it: taken out of س + 5 = 6, 5 = 6 would read as
+// س + 6 = 5. After an equals sign, س = 12 − 5, the run is a whole of its own.
+function rightToLeft(f, before, after) {
+  if (/[A-Za-z]/.test(f)) return false;
+  const relation = FORMULA.relation.test(f);
+  return [before.slice(-1), after.slice(0, 1)].some(e => e && ("+-−×÷*·/^".includes(e) || relation && FORMULA.relation.test(e))) || relation && FORMULA.letter.test(before) && "+-−".includes(f[0]);
 }
-function rich(t) {
+// inside such an equation a number keeps its own sign, root, fraction and power
+function numbers(f, before) {
+  const edge = /[=<>≤≥≠×÷*·(]$/.test(before) ? before.slice(-1) : "";
+  return (edge + f).replace(FORMULA.signed, "$1\u2066$2$3\u2069").slice(edge.length);
+}
+function wrapFormula(run, before, after) {
+  const open = []; let cut = -1;
+  for (let i = 0; i < run.length && cut < 0; i++) { if ("([".includes(run[i])) open.push(i); else if (")]".includes(run[i]) && open.pop() == null) cut = i; }
+  if (cut < 0 || open.length && open[0] < cut) cut = open.length ? open[0] : cut;      // a bracket whose partner is outside stays outside
+  if (cut >= 0) return wrapFormula(run.slice(0, cut), before, run.slice(cut) + after) + run[cut] + wrapFormula(run.slice(cut + 1), before + run.slice(0, cut + 1), after);
+  const f = run.replace(FORMULA.trail, "").replace(FORMULA.lead, ""), at = run.indexOf(f), end = at + f.length, left = (before + run.slice(0, at)).replace(/ +$/, "");
+  if (!FORMULA.word.test(f) || !FORMULA.signs.test(f)) return run;
+  return run.slice(0, at) + (rightToLeft(f, left, (run.slice(end) + after).replace(/^ +/, "")) ? numbers(f, left) : "\u2066" + f + "\u2069") + run.slice(end);
+}
+const isolate = t => t.replace(FORMULA.piece, (run, at) => {
+  const before = t.slice(0, at), after = t.slice(at + run.length);
   // 10 + 2م stays as written: its last number belongs to the Arabic letter
-  t = t.replace(FORMULA, (run, at) => !/[A-Za-z]/.test(run) && /\d$/.test(run) && /[\u0621-\u064a]/.test(t[at + run.length] || "") ? run : piece(run));
-  return esc(t).replace(/\^(?:\(([^()]*)\)|([\d٠-٩]+[A-Za-zء-ي]?|[A-Za-zء-ي]))/g, (_, group, one) => group != null ? `<sup><bdi dir="${lang(group)}">${group}</bdi></sup>` : `<sup>${one}</sup>`)
-    .replaceAll("\u0001", `<bdi dir="ltr">`).replaceAll("\u0002", "</bdi>");
+  if (!/[A-Za-z]/.test(run) && /[0-9]$/.test(run) && /^[\u0621-\u064a]/.test(after)) return numbers(run, before.replace(/ +$/, ""));
+  return "⁻⁺".includes(run[0]) ? "\u2066" + run + "\u2069" : wrapFormula(run, before, after);      // the power of an Arabic letter, س⁻¹
+});
+function rich(t) {
+  return esc(isolate(t)).replace(/\^(?:\(([^()]*)\)|([\d٠-٩]+[A-Za-zء-ي]?|[A-Za-zء-ي]))/g, (_, group, one) => group != null ? `<sup><bdi dir="${lang(group)}">${group}</bdi></sup>` : `<sup>${one}</sup>`)
+    .replaceAll("\u2066", `<bdi dir="ltr">`).replaceAll("\u2069", "</bdi>");
 }
 // how a question is drawn, read from its text: a passage, a comparison of two values, or plain
 function stem(q) {

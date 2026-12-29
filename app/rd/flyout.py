@@ -35,6 +35,8 @@ if sys.platform == "win32":       # the Mac window takes file_types from this mo
     user32.GetAncestor.argtypes = [ctypes.c_ssize_t, wintypes.UINT]
     user32.SetForegroundWindow.argtypes = [ctypes.c_ssize_t]
     user32.GetAsyncKeyState.restype = ctypes.c_short
+    user32.GetDpiForWindow.argtypes = [ctypes.c_ssize_t]
+    user32.GetDpiForWindow.restype = wintypes.UINT
 
 
 def take_focus(hwnd: int) -> None:
@@ -237,7 +239,7 @@ class Flyout:
             screen = Screen.PrimaryScreen.WorkingArea
             area = (screen.Left, screen.Top, screen.Right, screen.Bottom)
             # pywebview takes the frame it removes out of the size, so the size is set here
-            width, height, zoom = fit(area, self.native.DeviceDpi / 96)
+            width, height, zoom = fit(area, (user32.GetDpiForWindow(self.native.Handle.ToInt64()) or 96) / 96)
             self.native.Size = Size(width, height)
             self.native.browser.webview.ZoomFactor = zoom
             x, y = place(area, (width, height), tray_icon_rect(self.tray_guid))
