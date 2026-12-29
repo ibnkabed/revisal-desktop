@@ -30,6 +30,13 @@ jobs:
           REVISAL_DATA: ${{ runner.temp }}/data
           REVISAL_KEYS: memory
         run: python tools/flyout_check.py "Revisal Desktop" "${{ runner.temp }}/window" -- python app/main.py
+      - name: The window fits every display scale
+        if: ${{ !cancelled() }}
+        shell: pwsh
+        env:
+          REVISAL_DATA: ${{ runner.temp }}/data
+          REVISAL_KEYS: memory
+        run: python tools/scale_check.py "Revisal Desktop" 460x640 "${{ runner.temp }}/window" -- python app/main.py
       - name: Build the exe and check it
         shell: pwsh
         env:
