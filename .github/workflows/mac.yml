@@ -1,0 +1,54 @@
+name: Mac
+
+# Revisal Desktop for Mac: runs the shared tests, builds the app, checks it with --selftest, opens it as a user would,
+# asks its own server, and keeps the DMG as an artifact.
+on:
+  workflow_dispatch:
+
+jobs:
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the Python packages
+        run: python -m pip install -r app/requirements.txt -r app/requirements-dev.txt pyinstaller
+
+      - name: Run the tests
+        working-directory: app
+        run: python -m pytest -q tests
+
+      - name: Build the app and the DMG
+        run: python mac/build.py
+
+      - name: Check the version inside the app
+        run: python ci/version_guard.py verify "mac/dist/Revisal Desktop.app/Contents/Info.plist" Desktop
+
+      - name: Check the built app
+        run: |
+          "mac/dist/Revisal Desktop.app/Contents/MacOS/Revisal Desktop" --selftest --online
+          codesign --verify --deep --verbose=2 "mac/dist/Revisal Desktop.app"
+          hdiutil verify mac/dist/Revisal-Desktop-Mac.dmg
+
+      - name: Open the app and ask its own server, as a user would
+        run: python mac/check.py
+
+      - name: Keep the window screenshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mac-screens
+          path: screens
+          if-no-files-found: ignore
+
+      - name: Keep the DMG
+        uses: actions/upload-artifact@v4
+        with:
+          name: Revisal-Desktop-Mac
+          path: mac/dist/Revisal-Desktop-Mac.dmg
+          if-no-files-found: error

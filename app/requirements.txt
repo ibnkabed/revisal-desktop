@@ -1,0 +1,6 @@
+pywebview
+pystray; sys_platform == "win32"
+pillow
+pypdfium2
+keyring
+certifi; sys_platform == "darwin"
