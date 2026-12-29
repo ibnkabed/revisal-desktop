@@ -238,7 +238,9 @@ class Flyout:
 
             screen = Screen.PrimaryScreen.WorkingArea
             area = (screen.Left, screen.Top, screen.Right, screen.Bottom)
-            # pywebview takes the frame it removes out of the size, so the size is set here
+            # On that screen first, so the scale read next is that screen's own. pywebview takes the frame it removes
+            # out of the size, so the size is set here too, at every opening.
+            self.native.Location = Point(screen.Left, screen.Top)
             width, height, zoom = fit(area, (user32.GetDpiForWindow(self.native.Handle.ToInt64()) or 96) / 96)
             self.native.Size = Size(width, height)
             self.native.browser.webview.ZoomFactor = zoom
