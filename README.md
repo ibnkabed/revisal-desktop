@@ -4,7 +4,7 @@
 
 <h1 align="center">Revisal Desktop — راجع القدرات والتحصيلي ومنهجك من كمبيوترك</h1>
 
-**Revisal Desktop** برنامج صغير لأجهزة Windows وMac، يختبرك في القدرات والتحصيلي من بنكين كاملين بلا إنترنت، وفي أي منهج بأسئلة من كتابك أنت. مجاني ومفتوح المصدر.
+**Revisal Desktop** برنامج صغير لأجهزة Windows وMac، يختبرك في القدرات والتحصيلي من بنكين كاملين بلا إنترنت، وفي أي منهج بأسئلة من كتابك أنت. مجاني ومفتوح المصدر. وصفحته مع برنامج المعلم: [School Desktop](https://school-desktop.pages.dev).
 
 ![Revisal Desktop: القدرات، وسؤال مع شرحه، والمنهج](docs/screens.png)
 
@@ -13,6 +13,8 @@
   &nbsp;
   <a href="https://github.com/ibnkabed/revisal-desktop/releases/latest/download/Revisal-Desktop-Mac.dmg"><img src="https://img.shields.io/badge/Mac-Revisal%20Desktop-111111?style=for-the-badge&logo=apple&logoColor=white" alt="Revisal Desktop, Mac"></a>
 </p>
+
+> **على الجوال؟** تطبيق [Revisal](https://downloadal.pages.dev/#revisal) لأجهزة iPhone وAndroid يراجع معك المحتوى نفسه، وكل منهما يعمل وحده.
 
 ## ماذا يفعل
 
@@ -40,7 +42,7 @@
 
 ## للمطورين
 
-- `app/` البرنامج نفسه (Python)، و`app/bank/` البنكان، و`mac/` نافذة Mac وبناؤها، و`tools/` البناء والفحص.
+- `app/` البرنامج نفسه (Python)، و`app/bank/` البنكان، و`mac/` نافذة Mac وبناؤها، و`site/` صفحة School Desktop، و`tools/` البناء والفحص.
 - البناء على Windows: `python tools/build_windows.py`. وعلى Mac: `python mac/build.py`. والاختبارات: `python -m pytest app/tests`.
 - الصفحة ببيانات مخترعة في المتصفح: `python tools/demo.py`، وتصوير كل شاشاتها وفحصها: `python tools/shots.py <folder>`.
 
