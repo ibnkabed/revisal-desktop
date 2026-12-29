@@ -31,6 +31,14 @@ FIGURE = re.compile(
     r"السابق|السابقة|المرفق|المرفقة|الموضح|الموضحة|يوضح|توضح|يبين|تبين|يمثل|تمثل)"
     r"|^(في|من)\s+(الشكل|الصورة|الرسم)\s*[،,:]|^(من خلال|حسب|وفق)\s+(الشكل|الصورة|الرسم)(?![^\W\d_])"
     r"|\b(figure|diagram|picture|image|chart|table)\s+(below|above|shows|shown)\b|\b(in|from) the (figure|diagram|picture|image)\b", re.I)
+OUTLINE = re.compile(
+    r"(وفق|حسب)[ًا]*\s+ل?(ل|ال)?(فهرس|جدول\s+المحتويات|محتويات\s+(الكتاب|الوحدة|الفصل))|(ورد|جاء|ذكر|يظهر|المذكور|الوارد)\S*\s+في\s+(ال)?فهرس"
+    r"|(عنوان|موضوع)\s+(هذا\s+|هذه\s+)?(الدرس|الوحدة|الفصل|الباب)(?!\w|\s+(الوطنية|العربية|الإسلامية))"
+    r"|(الدرس|الوحدة|الفصل|الباب)\s+(الأولى?|الاولى?|الثانية?|الثالثة?|الرابعة?|الخامسة?|السادسة?|السابعة?|الثامنة?|التاسعة?|العاشرة?|\d+)(?!\w)\s+((في|من)\s+(الدرس|الوحدة|الفصل|الباب|الكتاب|المقرر|المنهج|الجزء)|[يت]تناول|عنوان|بعنوان)"
+    r"|(اسم|[يت]تناول(ه|ها)?|[يت]تحدث\s+(عنه|عنها))\s+(الدرس|الوحدة|الفصل|الباب)\s+(الأولى?|الاولى?|الثانية?|الثالثة?|الرابعة?|الخامسة?|السادسة?|السابعة?|الثامنة?|التاسعة?|العاشرة?|\d+)(?!\w)"
+    r"|عدد\s+(دروس|وحدات|فصول|أبواب)\s+(هذا\s+|هذه\s+)?(الكتاب|الوحدة|الفصل|الباب|المقرر|المنهج)(?!\w)|كم\s+درس[ًا]*\s|في\s+أي\s+(درس|صفحة)(?!\w)"
+    r"|\b(according\s+to|per|listed\s+in|shown\s+in)\s+the\s+table\s+of\s+contents\b|\b(title|topic)\s+of\s+(the\s+|this\s+)?((first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth)\s+)?(unit|lesson|chapter)\b"
+    r"|\bname\s+of\s+(the\s+)?((first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth)\s+(unit|lesson|chapter)|(unit|lesson|chapter)\s+\d+)\b|\bwhich\s+(lesson|chapter|page)\b|\bhow\s+many\s+(lessons|chapters)\b", re.I)
 NO_ANSWER = {"غير معروف", "لا أعرف", "لا يمكن التحديد", "لا يمكن تحديد ذلك", "لا يمكن تحديده", "unknown", "not sure", "cannot be determined"}
 
 
@@ -77,7 +85,7 @@ def skills_messages(subject: str, text: str, lang: str, grade: str = "") -> list
         "أنت خبير مناهج سعودي. تقرأ جزءًا من كتاب مدرسي أو ملخص له وتستخرج أقسامه ومهاراته وأساليب الأسئلة التي تقيس فهمه، "
         "بحسب طبيعة المادة نفسها: في اللغة مثلًا القواعد والمفردات والفهم القرائي والإملاء، وفي العلوم المفاهيم والتطبيق "
         f"وتفسير الظواهر، وفي الرياضيات أنواع المسائل، وهكذا. اكتب كل عنوان قصيرًا محددًا (لا يتجاوز 50 حرفًا) {labels}، "
-        "من 4 إلى 20 عنوانًا تغطي الجزء كله بلا تكرار. "
+        "من 4 إلى 20 عنوانًا تغطي الجزء كله بلا تكرار. خذها من المادة العلمية وحدها، لا من الفهرس أو الغلاف أو المقدمة أو قائمة الأهداف. "
         'أعد JSON فقط: {"skills":["...","..."]}', about(subject, grade) + "نص الصفحات:\n" + text)
 
 
@@ -110,7 +118,7 @@ def system_prompt(lang: str) -> str:
     return ("أنت معلم سعودي خبير يكتب أسئلة مراجعة لطالب يريد التأكد من فهمه للمنهج، من الصفحات المعطاة فقط، من كتاب أو ملخص. "
             f"كل سؤال من نوع «اختر الإجابة الصحيحة»: {how}، وأربعة بدائل مختلفة ومعقولة وقصيرة، واحد منها فقط صحيح يقينًا، "
             "ولا «جميع ما سبق» ولا «لا شيء مما سبق». يقيس السؤال الفهم لا الحفظ الحرفي متى أمكن، ويُجاب من النص وحده، "
-            "ولا تستعمل مصطلحًا لم يرد فيه. لا يرى الطالب إلا السؤال وبدائله، فلا تشر إلى شكل أو صورة أو رسم أو جدول أو رقم صفحة، "
+            "ولا تستعمل مصطلحًا لم يرد فيه. اسأل عن المادة العلمية نفسها لا عن الكتاب: لا تسأل عن الفهرس ولا عن أسماء الوحدات والفصول والدروس أو موضوعاتها أو ترتيبها أو عددها، ولا عن الغلاف أو المؤلفين أو قائمة الأهداف، وتجاهل هذه الأجزاء إن وردت في النص. لا يرى الطالب إلا السؤال وبدائله، فلا تشر إلى شكل أو صورة أو رسم أو جدول أو رقم صفحة، "
             "ولا تكتب بدائل مثل «صحيح» و«خطأ» و«غير معروف» و«لا يمكن التحديد». "
             "اكتب لكل سؤال المهارة التي يقيسها كما أُعطيت لك حرفيًا، ولا تكتب شرحًا: الطالب يطلبه بنفسه إن أراد. "
             "أعد JSON فقط بهذا الشكل: "
@@ -139,7 +147,7 @@ def review_messages(text: str, items: list[dict]) -> list[dict]:
                        ensure_ascii=False)
     return _messages(
         "أنت مراجع أسئلة دقيق. افحص كل سؤال على النص: هل الإجابة المعلّمة صحيحة يقينًا؟ هل يوجد بديل آخر صحيح أيضًا؟ "
-        'هل اللغة سليمة والسؤال واضح؟ أعد JSON فقط: {"bad":[{"n":رقم,"why":"السبب"}]} ولا تذكر السليم.',
+        'هل اللغة سليمة والسؤال واضح؟ هل يسأل عن المادة العلمية نفسها لا عن فهرس الكتاب أو أسماء وحداته ودروسه؟ أعد JSON فقط: {"bad":[{"n":رقم,"why":"السبب"}]} ولا تذكر السليم.',
         "الأسئلة:\n" + shown + "\n\nالنص:\n" + text)
 
 
@@ -233,6 +241,11 @@ def needs_figure(text: str) -> bool:
     return FIGURE.search(text) is not None
 
 
+def asks_outline(text: str) -> bool:
+    """Whether a stem asks about the book's outline (its contents page, the names or order of its units), not its subject."""
+    return OUTLINE.search(text) is not None
+
+
 def weak_options(options: list[str]) -> bool:
     """Options that ask for no understanding: «غير معروف», or «صحيح» beside «خطأ»."""
     n = {norm(o) for o in options}
@@ -266,7 +279,7 @@ def clean(raw, skills: list[str], fallback: str) -> dict | None:
     if not isinstance(raw, dict) or not isinstance(raw.get("options"), list):
         return None
     text, options = squash(as_text(raw.get("text"))), [squash("0" if o == 0 and o is not False else as_text(o)) for o in raw["options"]]
-    if not 5 <= len(text) <= 300 or needs_figure(text):
+    if not 5 <= len(text) <= 300 or needs_figure(text) or asks_outline(text):
         return None
     if (len(options) != 4 or any(not bare(o) or len(o) > 120 for o in options) or len({bare(o) for o in options}) != 4
             or weak_options(options) or any(BANNED.search(o) for o in options)):

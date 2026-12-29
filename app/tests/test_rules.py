@@ -43,6 +43,15 @@ def test_a_question_that_needs_a_figure_is_refused():
         assert passes(t), t
 
 
+def test_a_question_about_the_books_outline_is_refused():
+    for t in ("ما هو موضوع الدرس الثاني في الفصل الثاني وفق الفهرس؟", "ما عنوان الوحدة الأولى؟", "ما اسم الوحدة الثالثة؟", "كم عدد دروس هذه الوحدة؟",
+              "وفقًا للفهرس، ماذا يأتي بعد الخلية؟", "في أي درس نتعلم انقسام الخلايا؟", "What is the title of the second lesson?", "Which chapter is about cells?"):
+        assert not passes(t), t
+    for t in ("ما وحدة قياس القوة؟", "ما اسم الوحدة البنائية للبروتين؟", "في أي فصل تتساقط أوراق الأشجار؟", "ما الدرس المستفاد من القصة؟",
+              "ما وظيفة الفهرس في قاعدة البيانات؟", "كم عدد فصول السنة؟", "What is the name of the unit of force?"):
+        assert passes(t), t
+
+
 def test_skills_and_targets():
     assert rules.parse_skills('```json\n{"skills":["القواعد","المفردات","القواعد ","","الفهم القرائي"]}\n```') == ["القواعد", "المفردات", "الفهم القرائي"]
     rng = random.Random(7)
