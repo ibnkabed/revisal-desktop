@@ -102,6 +102,13 @@ def place(area: tuple[int, int, int, int], size: tuple[int, int], icon: tuple[in
     return max(left, x), max(top, y)
 
 
+def fit(area: tuple[int, int, int, int], scale: float, margin: int = MARGIN) -> tuple[int, int, float]:
+    """The window's size in real pixels and the page's zoom: the page always has WIDTH x HEIGHT of its own pixels, drawn
+    smaller on a screen too short for it."""
+    zoom = min(1.0, (area[3] - area[1] - 2 * margin) / (HEIGHT * scale), (area[2] - area[0] - 2 * margin) / (WIDTH * scale))
+    return round(WIDTH * scale * zoom), round(HEIGHT * scale * zoom), zoom
+
+
 class Flyout:
     def __init__(self, url: str, tray_guid: str, on_quit=None) -> None:
         self.url = url
@@ -224,12 +231,16 @@ class Flyout:
 
     def show(self) -> None:
         def _show():
-            from System.Drawing import Point
+            from System.Drawing import Point, Size
             from System.Windows.Forms import Screen
 
-            area = Screen.PrimaryScreen.WorkingArea
-            x, y = place((area.Left, area.Top, area.Right, area.Bottom),
-                         (self.native.Width, self.native.Height), tray_icon_rect(self.tray_guid))
+            screen = Screen.PrimaryScreen.WorkingArea
+            area = (screen.Left, screen.Top, screen.Right, screen.Bottom)
+            # pywebview takes the frame it removes out of the size, so the size is set here
+            width, height, zoom = fit(area, self.native.DeviceDpi / 96)
+            self.native.Size = Size(width, height)
+            self.native.browser.webview.ZoomFactor = zoom
+            x, y = place(area, (width, height), tray_icon_rect(self.tray_guid))
             self.native.Location = Point(x, y)
             self.visible = True
             self.native.Show()

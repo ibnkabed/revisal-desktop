@@ -78,7 +78,7 @@ class MacWindow:
 
     def run(self) -> None:
         import webview
-        self.window = webview.create_window(APP_NAME, self.url, width=WIDTH, height=HEIGHT, resizable=True, min_size=(460, 640),
+        self.window = webview.create_window(APP_NAME, self.url, width=WIDTH, height=HEIGHT, resizable=True, min_size=(460, 672),
                                             background_color="#0c1311", text_select=True)
         if os.environ.get("REVISAL_PICTURE"):
             self.window.events.loaded += lambda: threading.Thread(target=self._picture, args=(os.environ["REVISAL_PICTURE"],), daemon=True).start()

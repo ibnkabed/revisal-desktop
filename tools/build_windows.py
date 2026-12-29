@@ -18,8 +18,7 @@ def main() -> None:
         sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean", "--onefile", "--windowed", "--name", "Revisal-Desktop",
         "--icon", str(SRC / "assets" / "app.ico"), "--version-file", str(ROOT / "tools" / "version_info.txt"),
         "--add-data", f"{SRC / 'static'};static", "--add-data", f"{SRC / 'assets'};assets", "--add-data", f"{SRC / 'bank'};bank",
-        "--hidden-import", "pystray._win32", "--hidden-import", "keyring.backends.Windows",
-        "--hidden-import", "win32timezone", "--copy-metadata", "keyring",
+        "--hidden-import", "pystray._win32", "--hidden-import", "keyring.backends.Windows", "--copy-metadata", "keyring",
         *(x for name in LEAVE_OUT for x in ("--exclude-module", name)),
         "--distpath", str(DIST), "--workpath", str(WORK), "--specpath", str(WORK), str(SRC / "main.py"),
     ], check=True, cwd=SRC)
