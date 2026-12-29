@@ -47,6 +47,12 @@ jobs:
           $app = Start-Process dist/Revisal-Desktop.exe -ArgumentList '--selftest','--online' -Wait -PassThru
           Get-Content "$env:REVISAL_DATA/selftest.json"
           exit $app.ExitCode
+      - name: The built program fits every display scale
+        shell: pwsh
+        env:
+          REVISAL_DATA: ${{ runner.temp }}/data-exe
+          REVISAL_KEYS: memory
+        run: python tools/scale_check.py "Revisal Desktop" 460x640 "${{ runner.temp }}/window/exe" -- dist/Revisal-Desktop.exe
       - uses: actions/upload-artifact@v4
         with:
           name: Revisal-Desktop-Windows
