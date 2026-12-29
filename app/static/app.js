@@ -82,7 +82,7 @@ function draw() {
   m.className = page.cls || "";
   m.innerHTML = (root && S.notice ? `<div class="panel bad"><div class="r" style="align-items:flex-start"><span class="g">${esc(S.notice)}</span><button data-a="notice" aria-label="أغلق">${icon("x")}</button></div></div>` : "") + page.html;
   // what does not fit is left out from the end: extra rows and hints, never a control
-  for (const e of [...m.querySelectorAll("[data-drop]")].reverse()) { if (m.scrollHeight <= m.clientHeight + 1) break; e.remove(); }
+  for (const e of [...m.querySelectorAll("[data-drop]")].reverse()) { if (m.scrollHeight <= m.clientHeight) break; e.remove(); }
   for (const e of m.querySelectorAll(".list")) if (!e.querySelector(".row")) e.remove();
   if (page.after) page.after(m);
 }
@@ -382,5 +382,8 @@ document.addEventListener("keydown", e => {
   else if (p.v === "run" && e.key === "Enter" && answered(p)) { e.preventDefault(); A.next().catch(() => {}); }
   else if (p.v === "review" && (e.key === "ArrowLeft" || e.key === "ArrowRight")) A.step(e.key === "ArrowLeft" ? 1 : -1);
 });
+// another height, or a page drawn smaller: what was left out may fit now; never while something is being typed
+let resized;
+addEventListener("resize", () => { clearTimeout(resized); resized = setTimeout(() => { if (S && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) draw(); }, 80); });
 document.addEventListener("contextmenu", e => { if (!/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) e.preventDefault(); });
 reload().catch(() => {});
