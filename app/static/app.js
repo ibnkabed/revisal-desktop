@@ -182,14 +182,19 @@ const explainBox = p => {
 // options side by side, then smaller letters, only when the question would otherwise need scrolling
 function fitQuestion(m) {
   const long = () => m.scrollHeight > m.clientHeight + 1 || [...m.querySelectorAll(".qc,.exp")].some(e => !e.classList.contains("long") && e.scrollHeight > e.clientHeight + 1);
-  const widest = Math.max(0, ...[...m.querySelectorAll(".o bdi")].map(e => e.textContent.length));
-  if (widest <= 20) m.classList.add("short");
-  if ((long() || m.querySelector(".long")) && widest <= 20) m.classList.add("two");
+  // measured, not counted: an option goes beside another only while each keeps the lines it has alone, so no word is ever split
+  const lines = () => [...m.querySelectorAll(".o bdi")].map(e => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect().height; });
+  const alone = lines();
+  const beside = c => { if (m.classList.contains(c)) return; m.classList.add(c); if (lines().some((h, i) => h > alone[i] + 6)) m.classList.remove(c); };
+  beside("short");
+  if (long() || m.querySelector(".long")) beside("two");
   if (long() || m.querySelector(".long")) m.classList.add("small");
+  if (long()) beside("two");
   const cramped = () => long() || [...m.querySelectorAll(".passage")].some(e => e.scrollHeight > e.clientHeight + 1);
   if (cramped()) m.querySelectorAll("[data-drop]").forEach(e => e.remove());
   if (cramped()) m.classList.add("tight");
-  for (const img of m.querySelectorAll(".pic img")) if (!img.complete) img.onload = () => { m.classList.remove("two", "small", "tight"); fitQuestion(m); };
+  if (cramped()) beside("two");
+  for (const img of m.querySelectorAll(".pic img")) if (!img.complete) img.onload = () => { m.classList.remove("short", "two", "small", "tight"); fitQuestion(m); };
 }
 function answered(p) { return p.set.choices[p.i] != null; }
 

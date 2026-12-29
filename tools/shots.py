@@ -27,6 +27,15 @@ CHECK = """() => { const m = document.querySelector('#main'), r = m.getBoundingC
   for (const e of m.querySelectorAll('button,input,select,b,.panel,.c')) { const q = e.getBoundingClientRect(); if (q.width && !e.closest('.exp,.qc,.chips') && (q.left < r.left - 1 || q.right > r.right + 1 || q.bottom > r.bottom + 1)) bad.push(e.tagName + ' ' + (e.dataset.a || e.textContent.slice(0, 30)) + ' outside'); }
   for (const e of m.querySelectorAll('.b,.seg button,.tag.f,.o')) if (e.scrollWidth > e.clientWidth + 1 && !e.querySelector('.cut')) bad.push('cut: ' + e.textContent.trim());
   for (const e of document.querySelectorAll('.b,.o,nav button,.seg button,.m,.tag')) { const s = getComputedStyle(e); if (parseFloat(s.fontSize) < 12) bad.push('too small: ' + e.textContent.trim()); }
+  // no word is broken in its middle, and options side by side hold one line each
+  for (const e of m.querySelectorAll('.o bdi')) {
+    const walk = document.createTreeWalker(e, NodeFilter.SHOW_TEXT), range = document.createRange();
+    for (let t; t = walk.nextNode();) for (const w of t.data.matchAll(/\\S+/g)) {
+      range.setStart(t, w.index); range.setEnd(t, w.index + w[0].length);
+      const lines = new Set([...range.getClientRects()].filter(q => q.width > .5).map(q => Math.round(q.top / 8)));
+      if (lines.size > 1) bad.push('split word: ' + w[0]);
+    }
+  }
   return bad; }"""
 
 

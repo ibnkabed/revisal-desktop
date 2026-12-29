@@ -45,14 +45,15 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;b
 .t2{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:none}
 /* a question */
 .qc{background:var(--card);border-radius:16px;padding:14px 16px;flex:0 1 auto;min-height:96px;overflow:auto;scrollbar-width:thin;scrollbar-color:#3a4c45 transparent}
-.q{font-size:18px;font-weight:700;line-height:1.65;white-space:pre-line;overflow-wrap:anywhere}
+.q{font-size:18px;font-weight:700;line-height:1.65;white-space:pre-line;overflow-wrap:break-word}
 .passage{font-size:15px;line-height:1.75;white-space:pre-line;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--line)}
 .qc>*{text-align:right}.qc .en{text-align:left}sup{font-size:.72em;line-height:0;vertical-align:.5em}
 .long{display:flex;flex-direction:column;overflow:hidden;min-height:180px}.long>*{flex:none}.long .passage{flex:0 1 auto;min-height:70px;overflow:auto;scrollbar-width:thin;scrollbar-color:#3a4c45 transparent}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.pair>div{background:var(--fill);border-radius:12px;padding:9px 12px;font-weight:700;font-size:16px}.pair small{display:block;color:var(--muted);font-weight:400;font-size:12px}
 .pic{display:block;background:#fff;border-radius:12px;padding:8px;margin:0 auto 10px;cursor:zoom-in}.pic img{display:block;max-width:100%;max-height:170px;margin:auto}
 .opts{display:flex;flex-wrap:wrap;gap:10px;flex:none}
-.o{flex:1 1 100%;min-height:50px;border-radius:14px;background:var(--card);border:1.5px solid var(--line);display:flex;align-items:center;gap:12px;padding:5px 12px;font-size:16px;line-height:1.4;overflow-wrap:anywhere}
+.o{flex:1 1 100%;min-height:50px;border-radius:14px;background:var(--card);border:1.5px solid var(--line);display:flex;align-items:center;gap:12px;padding:5px 12px;font-size:16px;line-height:1.4;overflow-wrap:break-word}
+.o bdi{min-width:0}
 .o:hover:enabled{border-color:var(--bright)}.o:disabled{opacity:1}
 .o bdi{text-align:right}.o b{width:30px;height:30px;border-radius:50%;background:var(--fill);display:grid;place-items:center;font-size:14px;flex:none}
 .o kbd{font:12px Plex;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 8px}
