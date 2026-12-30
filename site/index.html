@@ -41,7 +41,10 @@ li{padding:14px 0;border-top:1px solid var(--line)}li b{display:block;font-size:
 ol{padding-inline-start:22px;color:var(--soft)}ol li{border:0;padding:5px 0}ol b{display:inline;font-size:17px;color:var(--ink)}
 .ph{display:flex;align-items:center;gap:16px}.ph img{width:60px;height:60px;border-radius:14px;flex:none}.ph div{flex:1}.ph h2{margin:0;font-size:22px}.ph p{margin:2px 0 0}.ph+a{display:block;margin:14px 0 0;border:1.5px solid var(--key);border-radius:12px;padding:9px;text-align:center;text-decoration:none;color:var(--key)}
 .foot>div{padding-block:26px 34px;border-top:1px solid var(--line);font-size:15px}.foot p{color:var(--soft)}
+.help{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--key);color:var(--key);border-radius:10px;padding:5px 13px;font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap}
+.row.top>div{position:relative}.row.top>div>.help{position:absolute;top:28px;margin:0;z-index:3}.row.top>.t>.help{right:clamp(18px,4vw,72px)}.row.top>.s>.help{left:clamp(18px,4vw,72px)}
 @media(max-width:760px){
+ .row.top>div>.help{padding:9px}.help span{display:none}.row.top>.s>.help{top:62px}
  .row{grid-template-columns:1fr}.row>div,.row.top>div{padding-bottom:44px}
  main{display:flex;flex-direction:column}.row{display:contents}.t{order:1}.s{order:2}
  .row.top>.t{padding-top:96px}.row.top>.s{padding-top:44px}
@@ -56,6 +59,7 @@ ol{padding-inline-start:22px;color:var(--soft)}ol li{border:0;padding:5px 0}ol b
 <main>
 <div class="row top">
  <div class="t">
+  <a class="help" href="https://ibnkabed-support.pages.dev/?app=gradal-desktop&amp;lang=ar" target="_blank" rel="noopener" aria-label="الدعم الفني"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2-3.2A8 8 0 1 1 21 12z"/><path d="M9 10h8M9 14h5"/></svg><span>الدعم الفني</span></a>
   <div class="app"><img src="img/gradal-desktop.png" alt=""><div><b>Gradal Desktop</b><span>للمعلم</span></div></div>
   <h1>أعدّ اختبارك واقرأ نتائج فصلك</h1>
   <p class="lead">يكتب الأسئلة من كتابك، ويطبع الأوراق، ثم يبيّن لك درجات الفصل والمهارات التي تحتاج إلى إعادة شرح.</p>
@@ -64,6 +68,7 @@ ol{padding-inline-start:22px;color:var(--soft)}ol li{border:0;padding:5px 0}ol b
   <img class="shot" src="img/gradal-08.png" alt="نتائج اختبار في Gradal Desktop">
  </div>
  <div class="s">
+  <a class="help" href="https://ibnkabed-support.pages.dev/?app=revisal-desktop&amp;lang=ar" target="_blank" rel="noopener" aria-label="الدعم الفني"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2-3.2A8 8 0 1 1 21 12z"/><path d="M9 10h8M9 14h5"/></svg><span>الدعم الفني</span></a>
   <div class="app"><img src="img/revisal-desktop.png" alt=""><div><b>Revisal Desktop</b><span>للطالب</span></div></div>
   <h1>اختبر نفسك قبل يوم الاختبار</h1>
   <p class="lead">أسئلة القدرات والتحصيلي جاهزة بلا إنترنت، واختبارات من كتابك أو ملخصك، مع شرح يبدأ من خطئك أنت.</p>
@@ -102,8 +107,8 @@ ol{padding-inline-start:22px;color:var(--soft)}ol li{border:0;padding:5px 0}ol b
 </div>
 
 <div class="row foot">
- <div class="t"><p>مجاني ومفتوح المصدر، بلا حساب ولا إعلانات. <a href="https://github.com/ibnkabed/gradal-desktop">Gradal Desktop على GitHub</a></p></div>
- <div class="s"><p>مجاني ومفتوح المصدر، بلا حساب ولا إعلانات. <a href="https://github.com/ibnkabed/revisal-desktop">Revisal Desktop على GitHub</a><br><bdi dir="ltr">Copyright (c) 2026 IbnKabed</bdi></p></div>
+ <div class="t"><p>مجاني ومفتوح المصدر، بلا حساب ولا إعلانات. <a href="https://github.com/ibnkabed/gradal-desktop">Gradal Desktop على GitHub</a> · <a href="https://ibnkabed-support.pages.dev/?app=gradal-desktop&amp;lang=ar" target="_blank" rel="noopener" style="color:inherit">الدعم الفني</a></p></div>
+ <div class="s"><p>مجاني ومفتوح المصدر، بلا حساب ولا إعلانات. <a href="https://github.com/ibnkabed/revisal-desktop">Revisal Desktop على GitHub</a> · <a href="https://ibnkabed-support.pages.dev/?app=revisal-desktop&amp;lang=ar" target="_blank" rel="noopener" style="color:inherit">الدعم الفني</a><br><bdi dir="ltr">Copyright (c) 2026 IbnKabed</bdi></p></div>
 </div>
 </main>
 </body></html>
