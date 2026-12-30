@@ -12,9 +12,11 @@ import sys
 from pathlib import Path
 
 APP_NAME = "Revisal Desktop"
-VERSION = "1.0.4"
+VERSION = "1.0.5"
 APP_ID = "IbnKabed.RevisalDesktop"
 REPO = "https://github.com/ibnkabed/revisal-desktop"
+# The support page, told which app, version and system it is opened from. Nothing else is sent.
+SUPPORT = f"https://ibnkabed-support.pages.dev/?app=revisal-desktop&v={VERSION}&os={'mac' if sys.platform == 'darwin' else 'windows'}&lang=ar"
 
 if getattr(sys, "frozen", False):
     ROOT = Path(getattr(sys, "_MEIPASS", Path(sys.executable).parent))

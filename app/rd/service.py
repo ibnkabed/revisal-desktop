@@ -10,7 +10,7 @@ from pathlib import Path
 
 from . import ai as ai_module, backup, bank, books, maker, rules, skills
 from .errors import Cancelled, UserError
-from .paths import BANK, REPO, VERSION
+from .paths import BANK, REPO, SUPPORT, VERSION
 
 log = logging.getLogger("rd.service")
 
@@ -85,9 +85,9 @@ class Service:
         return {"ok": True}
 
     def do_open(self, body):
-        """Only this app's own addresses are opened: a provider's key page and the project's page."""
+        """Only this app's own addresses are opened: a provider's key page, the support page and the project's page."""
         p = ai_module.provider(body.get("provider"))
-        self.open_url(p["keyUrl"] if p else REPO)
+        self.open_url(p["keyUrl"] if p else SUPPORT if body.get("what") == "support" else REPO)
         return {"ok": True}
 
     def do_state(self, _):

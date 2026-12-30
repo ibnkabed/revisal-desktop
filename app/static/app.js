@@ -14,7 +14,7 @@ const I = {book: "M4 5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2zM4 20a2 2 0 0 0 2 1h1
   skills: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z", gear: "M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4", back: "M9 5l7 7-7 7", go: "M15 5l-7 7 7 7",
   play: "M17 5L5 12l12 7z", plus: "M12 5v14M5 12h14", redo: "M20 11a8 8 0 1 0-2 6M20 5v6h-6", bulb: "M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 0 0-4-10z",
   x: "M6 6l12 12M18 6L6 18", pen: "M4 20l1-4L16 5l3 3L8 19z", trash: "M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13", spark: "M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z", save: "M12 4v11M8 11l4 4 4-4M5 20h14",
-  undo: "M8 5L4 9l4 4M4 9h10a5 5 0 0 1 0 10h-3", info: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5M12 8h.01", check: "M5 12l5 5 9-10", power: "M12 4v8M7 7a7 7 0 1 0 10 0", list: "M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01", link: "M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"};
+  undo: "M8 5L4 9l4 4M4 9h10a5 5 0 0 1 0 10h-3", chat: "M21 12a8 8 0 0 1-8 8H4l2-3.2A8 8 0 1 1 21 12zM9 10h8M9 14h5", info: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5M12 8h.01", check: "M5 12l5 5 9-10", power: "M12 4v8M7 7a7 7 0 1 0 10 0", list: "M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01", link: "M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"};
 const icon = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${I[n]}"/></svg>`;
 
 // ---------- talking to the app ----------
@@ -276,7 +276,7 @@ const V = {
     return {title: "الإعدادات", html: working() + failed("backup") + failed("restore") + `<div class="c list">${row("page", "ai", "spark", "الذكاء الاصطناعي", on.length ? "مربوط: " + on.map(a => a.name).join("، ") : "يكتب أسئلة كتابك ويشرح لك، بمفتاحك المجاني", ["go"])}</div>
       <div class="c list">${row("toggle", "explainEach", "check", "التصحيح بعد كل إجابة", "وإن أطفأته ظهر كله في النتيجة", ["s", S.settings.explainEach])}${S.canAutostart ? row("toggle", "autostart", "power", "يبدأ مع Windows", "مخفيًا بجانب الساعة", ["s", S.settings.autostart]) : ""}</div>
       <div class="c list">${row("backup", "", "save", "انسخ بياناتك احتياطًا", "الكتب والوحدات والاختبارات في ملف واحد", [""])}${row("restore", "", "undo", "استعد نسخة احتياطية", "تحل محل بياناتك الحالية", [""])}</div>
-      <div class="c list">${row("page", "about", "info", "عن البرنامج", `النسخة ${S.version}`, ["go"])}</div>`};
+      <div class="c list">${row("support", "", "chat", "الدعم الفني", "بلّغ عن مشكلة أو اسأل سؤالًا", ["go"])}${row("page", "about", "info", "عن البرنامج", `النسخة ${S.version}`, ["go"])}</div>`};
   },
   ai() {
     return {title: "الذكاء الاصطناعي", sub: "يكفي واحد، والثاني يراجع إجابات الأول", html: `<div class="c list">${S.ai.map(a => `<button class="row" data-a="provider" data-x="${a.id}"><span class="g"><b dir="ltr">${esc(a.name)}</b></span>${a.error ? `<span class="tag w">آخر خطأ</span>` : ""}${a.linked ? `<span class="tag f">مربوط</span>` : `<span class="tag ${a.free ? "" : "w"}">${a.free ? "مجاني" : "رخيص"}</span>`}${icon("go")}</button>`).join("")}</div><div class="m">القدرات والتحصيلي لا يحتاجان إليه. ومفاتيحك تبقى في مخزن المفاتيح بهذا الجهاز، ولا تُرسل إلا إلى مزوّدها.</div>`};
@@ -341,7 +341,7 @@ const A = {
   toggle: async x => { await api("settings", {[x]: !S.settings[x]}); await reload(); },
   backup: async () => { if ((await api("backup")).job) await reload(); },
   async restore() { if (await ask("تحل النسخة الاحتياطية محل كل بياناتك الحالية؟", "احفظ نسخة من بياناتك الحالية أولًا إن كنت تحتاجها.", "اختر الملف") && (await api("restore")).job) await reload(); },
-  provider: x => go("provider", {id: x}), keyPage: () => api("open", {provider: top_().id}), repo: () => api("open"),
+  provider: x => go("provider", {id: x}), keyPage: () => api("open", {provider: top_().id}), repo: () => api("open"), support: () => api("open", {what: "support"}),
   async link() {
     const p = top_();
     if (p.busy) return;

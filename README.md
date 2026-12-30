@@ -46,6 +46,10 @@
 - البناء على Windows: `python tools/build_windows.py`. وعلى Mac: `python mac/build.py`. والاختبارات: `python -m pytest app/tests`.
 - الصفحة ببيانات مخترعة في المتصفح: `python tools/demo.py`، وتصوير كل شاشاتها وفحصها: `python tools/shots.py <folder>`.
 
+## الدعم الفني
+
+مشكلة أو سؤال؟ اكتب في [صفحة الدعم](https://ibnkabed-support.pages.dev/?app=revisal-desktop&lang=ar)، أو اختر «الدعم الفني» في الإعدادات.
+
 ## الترخيص
 
 MIT (في ملف [LICENSE](LICENSE)). Copyright (c) 2026 IbnKabed

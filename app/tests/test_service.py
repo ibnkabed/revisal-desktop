@@ -317,3 +317,12 @@ def test_the_server_answers_its_own_page_only(service):
     finally:
         web.shutdown()
         web.server_close()
+
+
+def test_support_opens_the_page_in_the_browser(service):
+    from rd.paths import REPO, VERSION
+    opened = []
+    service.open_url = opened.append
+    service.do_open({"what": "support"})
+    service.do_open({})
+    assert opened[0].startswith(f"https://ibnkabed-support.pages.dev/?app=revisal-desktop&v={VERSION}&os=") and opened[1] == REPO
