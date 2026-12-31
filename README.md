@@ -6,7 +6,7 @@
 
 **Revisal Desktop** برنامج صغير لأجهزة Windows وMac، يختبرك في القدرات والتحصيلي من بنكين كاملين بلا إنترنت، وفي أي منهج بأسئلة من كتابك أنت. مجاني ومفتوح المصدر. وصفحته مع برنامج المعلم: [School Desktop](https://school-desktop.pages.dev).
 
-![Revisal Desktop: القدرات، وسؤال مع شرحه، والمنهج](docs/screens.png)
+<p align="center"><a href="https://youtu.be/wEC-EpEI6pA"><img src="docs/demo.gif" width="760" alt="شاهد Revisal Desktop في دقيقة (على YouTube)"></a></p>
 
 <p align="center">
   <a href="https://github.com/ibnkabed/revisal-desktop/releases/latest/download/Revisal-Desktop.exe"><img src="https://img.shields.io/badge/Windows-Revisal%20Desktop-12805d?style=for-the-badge" alt="Revisal Desktop, Windows"></a>
@@ -17,6 +17,8 @@
 > **على الجوال؟** تطبيق [Revisal](https://downloadal.pages.dev/#revisal) لأجهزة iPhone وAndroid يراجع معك المحتوى نفسه، وكل منهما يعمل وحده.
 
 ## ماذا يفعل
+
+![Revisal Desktop: القدرات، وسؤال مع شرحه، والمنهج](docs/screens.png)
 
 - **القدرات:** 4007 أسئلة في اللفظي والكمي، ومعها أشكالها.
 - **التحصيلي:** 2004 أسئلة في الرياضيات والفيزياء والكيمياء والأحياء.
