@@ -12,7 +12,7 @@
 @font-face{font-family:Plex;src:url("fonts/IBMPlexSansArabic-Bold.ttf");font-weight:700;font-display:swap}
 *{box-sizing:border-box;margin:0;min-width:0}
 body{font:17px/1.75 Plex,"Segoe UI",sans-serif;overflow-x:clip;position:relative}
-img{max-width:100%;display:block}a{color:inherit}
+img{max-width:100%;height:auto;display:block}a{color:inherit}
 .t{--bg:#17143f;--ink:#f1f0ff;--soft:#b9b5e6;--key:#a29bff;--on:#140f3a;--line:#37327a;--card:#231e5a}
 .s{--bg:#08241b;--ink:#eafaf3;--soft:#a3c9ba;--key:#34d399;--on:#04231a;--line:#1d4a3a;--card:#0e3327}
 .row{display:grid;grid-template-columns:1fr 1fr}
@@ -23,7 +23,7 @@ img{max-width:100%;display:block}a{color:inherit}
 .brand span{padding:10px 9px}.brand span:first-child{color:#eafaf3;text-align:right}.brand span:last-child{color:#f1f0ff}
 .app{display:flex;align-items:center;gap:16px}
 .app img{width:76px;height:76px;border-radius:18px;flex:none}
-.app b{display:block;font-size:25px;line-height:1.3;direction:ltr;text-align:right}.app span{color:var(--soft)}
+.app b{display:block;font-size:25px;line-height:1.3;direction:ltr;text-align:right}html[lang=en] .app b{text-align:left}.app div>span{color:var(--soft)}
 h1{font-size:clamp(29px,3.4vw,46px);line-height:1.3;margin-top:24px}@media(max-width:1250px){h1{min-height:2.6em}}
 .lead{color:var(--soft);font-size:18px;margin-top:12px;min-height:3.5em}@media(max-width:1100px){.lead{min-height:7em}}
 .dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
@@ -34,24 +34,37 @@ a:hover{filter:brightness(1.08)}a:focus-visible{outline:3px solid var(--ink);out
 .shot{margin-top:38px!important;width:min(100%,390px);border-radius:16px;box-shadow:0 26px 60px rgba(0,0,0,.32)}
 h2{font-size:clamp(23px,2.2vw,30px);line-height:1.4;margin-bottom:16px}
 ul{list-style:none;padding:0}
-li{padding:14px 0;border-top:1px solid var(--line)}li b{display:block;font-size:18px}li span{color:var(--soft)}
+li{padding:14px 0;border-top:1px solid var(--line)}li b{display:block;font-size:18px}li>span{color:var(--soft)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.two img{border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.25)}
 .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
 .box p{color:var(--soft);margin:4px 0 10px}.box a{font-weight:700;margin-inline-end:18px}
-ol{padding-inline-start:22px;color:var(--soft)}ol li{border:0;padding:5px 0}ol b{display:inline;font-size:17px;color:var(--ink)}
+ol{padding-inline-start:22px;color:var(--soft)}ol li{border:0;padding:5px 0}ol li>span{color:inherit}ol b{display:inline;font-size:17px;color:var(--ink)}
 .ph{display:flex;align-items:center;gap:16px}.ph img{width:60px;height:60px;border-radius:14px;flex:none}.ph div{flex:1}.ph h2{margin:0;font-size:22px}.ph p{margin:2px 0 0}.ph+a{display:block;margin:14px 0 0;border:1.5px solid var(--key);border-radius:12px;padding:9px;text-align:center;text-decoration:none;color:var(--key)}
 .foot>div{padding-block:26px 34px;border-top:1px solid var(--line);font-size:15px}.foot p{color:var(--soft)}
-.help{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--key);color:var(--key);border-radius:10px;padding:5px 13px;font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap}
-.row.top>div{position:relative}.row.top>div>.help{position:absolute;top:28px;margin:0;z-index:3}.row.top>.t>.help{right:clamp(18px,4vw,72px)}.row.top>.s>.help{left:clamp(18px,4vw,72px)}
+.bar{display:flex;gap:10px}.help{background:none;cursor:pointer;font-family:inherit;line-height:1.75;display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--key);color:var(--key);border-radius:10px;padding:5px 13px;font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap}
+.row.top>div{position:relative}.row.top>div>.bar{position:absolute;top:28px;margin:0;z-index:3}.row.top>.t>.bar{inset-inline-start:clamp(18px,4vw,72px)}.row.top>.s>.bar{inset-inline-end:clamp(18px,4vw,72px)}
 @media(max-width:760px){
- .row.top>div>.help{padding:9px}.help span{display:none}.row.top>.s>.help{top:62px}
+ .help{padding:9px}.help span{display:none}.row.top>.s>.bar{top:62px}.row.top>.t>.bar{inset-inline:18px;justify-content:space-between}.help.lang{padding:5px 9px}
  .row{grid-template-columns:1fr}.row>div,.row.top>div{padding-bottom:44px}
  main{display:flex;flex-direction:column}.row{display:contents}.t{order:1}.s{order:2}
  .row.top>.t{padding-top:96px}.row.top>.s{padding-top:44px}
- .brand{left:0;right:0;transform:none;display:block;text-align:center}.brand span,.brand span:first-child{color:#f1f0ff;padding:10px 3px}
+ .brand{left:0;right:0;transform:none;display:block;text-align:center;font-size:22px;pointer-events:none}.brand span,.brand span:first-child{color:#f1f0ff;padding:10px 3px}
  h1,.lead{min-height:0}.dl a{font-size:15px}
 }
+html[lang=ar] .en,html[lang=en] .ar{display:none!important}html[lang=en] body{font-family:"Segoe UI",Plex,system-ui,sans-serif;line-height:1.6}
 </style>
+<script>
+/* Arabic is this page's first language for everyone */
+(function () {
+  var asked = new URLSearchParams(location.search).get("lang"), saved = null, titles = { ar: document.title, en: "School Desktop — Gradal Desktop for the teacher, Revisal Desktop for the student" };
+  try { saved = localStorage.getItem("lang"); } catch (e) {}
+  window.setLang = function (l) {
+    document.documentElement.lang = l; document.documentElement.dir = l === "ar" ? "rtl" : "ltr"; document.title = titles[l];
+    try { localStorage.setItem("lang", l); } catch (e) {}
+  };
+  setLang((asked === "en" || asked === "ar") ? asked : saved || "ar");
+})();
+</script>
 </head>
 <body>
 <div class="brand"><span>School</span><span>Desktop</span></div>
@@ -59,56 +72,56 @@ ol{padding-inline-start:22px;color:var(--soft)}ol li{border:0;padding:5px 0}ol b
 <main>
 <div class="row top">
  <div class="t">
-  <a class="help" href="https://ibnkabed-support.pages.dev/?app=gradal-desktop&amp;lang=ar" target="_blank" rel="noopener" aria-label="الدعم الفني"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2-3.2A8 8 0 1 1 21 12z"/><path d="M9 10h8M9 14h5"/></svg><span>الدعم الفني</span></a>
-  <div class="app"><img src="img/gradal-desktop.png" alt=""><div><b>Gradal Desktop</b><span>للمعلم</span></div></div>
-  <h1>أعدّ اختبارك واقرأ نتائج فصلك</h1>
-  <p class="lead">يكتب الأسئلة من كتابك، ويطبع الأوراق، ثم يبيّن لك درجات الفصل والمهارات التي تحتاج إلى إعادة شرح.</p>
-  <div class="dl"><a href="https://github.com/ibnkabed/gradal-desktop/releases/latest/download/Gradal-Desktop.exe">تنزيل لنظام Windows<small>Windows 10 أو 11</small></a><a href="https://github.com/ibnkabed/gradal-desktop/releases/latest/download/Gradal-Desktop-Mac.dmg">تنزيل لنظام Mac<small>بمعالج Apple</small></a></div>
-  <div class="mate"><img src="img/gradal-scan.png" alt=""><div><b>ومعه Gradal Scan لجوالك</b><p>يصحّح أوراق الاختبار بالكاميرا، ويرسل الدرجات إلى Gradal Desktop.</p><a href="https://github.com/ibnkabed/gradal-desktop/releases/latest/download/Gradal-Scan-Android.apk">Android</a><a href="https://github.com/ibnkabed/gradal-desktop/releases/latest/download/Gradal-Scan-iPhone.ipa">iPhone</a></div></div>
-  <img class="shot" src="img/gradal-08.png" alt="نتائج اختبار في Gradal Desktop">
+  <div class="bar"><a class="help ar" href="https://ibnkabed-support.pages.dev/?app=gradal-desktop&amp;lang=ar" target="_blank" rel="noopener" aria-label="الدعم الفني"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2-3.2A8 8 0 1 1 21 12z"/><path d="M9 10h8M9 14h5"/></svg><span>الدعم الفني</span></a><a class="help en" href="https://ibnkabed-support.pages.dev/?app=gradal-desktop&amp;lang=en" target="_blank" rel="noopener" aria-label="Support"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2-3.2A8 8 0 1 1 21 12z"/><path d="M9 10h8M9 14h5"/></svg><span>Support</span></a><button type="button" class="help lang" onclick="setLang(document.documentElement.lang === 'ar' ? 'en' : 'ar')"><b class="ar" lang="en">English</b><b class="en" lang="ar">العربية</b></button></div>
+  <div class="app"><img src="img/gradal-desktop.png" alt=""><div><b>Gradal Desktop</b><span><span class="ar">للمعلم</span><span class="en">For the teacher</span></span></div></div>
+  <h1><span class="ar">أعدّ اختبارك واقرأ نتائج فصلك</span><span class="en">Make your test and read your class’s results</span></h1>
+  <p class="lead"><span class="ar">يكتب الأسئلة من كتابك، ويطبع الأوراق، ثم يبيّن لك درجات الفصل والمهارات التي تحتاج إلى إعادة شرح.</span><span class="en">It writes the questions from your book, prints the papers, then shows the class’s grades and the skills to teach again. In English and Arabic.</span></p>
+  <div class="dl"><a href="https://github.com/ibnkabed/gradal-desktop/releases/latest/download/Gradal-Desktop.exe"><span class="ar">تنزيل لنظام Windows</span><span class="en">Download for Windows</span><small><span class="ar">Windows 10 أو 11</span><span class="en">Windows 10 or 11</span></small></a><a href="https://github.com/ibnkabed/gradal-desktop/releases/latest/download/Gradal-Desktop-Mac.dmg"><span class="ar">تنزيل لنظام Mac</span><span class="en">Download for Mac</span><small><span class="ar">بمعالج Apple</span><span class="en">Apple silicon</span></small></a></div>
+  <div class="mate"><img src="img/gradal-scan.png" alt=""><div><b><span class="ar">ومعه Gradal Scan لجوالك</span><span class="en">With Gradal Scan for your phone</span></b><p><span class="ar">يصحّح أوراق الاختبار بالكاميرا، ويرسل الدرجات إلى Gradal Desktop.</span><span class="en">It grades the papers with the camera and sends the grades to Gradal Desktop.</span></p><a href="https://github.com/ibnkabed/gradal-desktop/releases/latest/download/Gradal-Scan-Android.apk">Android</a><a href="https://github.com/ibnkabed/gradal-desktop/releases/latest/download/Gradal-Scan-iPhone.ipa">iPhone</a></div></div>
+  <img class="ar shot" src="img/gradal-08.png" alt="نتائج اختبار في Gradal Desktop"><img class="en shot" loading="lazy" src="img/en-pc-overview.webp" width="920" height="1280" alt="A test’s results in Gradal Desktop">
  </div>
  <div class="s">
-  <a class="help" href="https://ibnkabed-support.pages.dev/?app=revisal-desktop&amp;lang=ar" target="_blank" rel="noopener" aria-label="الدعم الفني"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2-3.2A8 8 0 1 1 21 12z"/><path d="M9 10h8M9 14h5"/></svg><span>الدعم الفني</span></a>
-  <div class="app"><img src="img/revisal-desktop.png" alt=""><div><b>Revisal Desktop</b><span>للطالب</span></div></div>
-  <h1>اختبر نفسك قبل يوم الاختبار</h1>
-  <p class="lead">أسئلة القدرات والتحصيلي جاهزة بلا إنترنت، واختبارات من كتابك أو ملخصك، مع شرح يبدأ من خطئك أنت.</p>
-  <div class="dl"><a href="https://github.com/ibnkabed/revisal-desktop/releases/latest/download/Revisal-Desktop.exe">تنزيل لنظام Windows<small>Windows 10 أو 11</small></a><a href="https://github.com/ibnkabed/revisal-desktop/releases/latest/download/Revisal-Desktop-Mac.dmg">تنزيل لنظام Mac<small>بمعالج Apple</small></a></div>
-  <div class="mate"><div><b>القدرات والتحصيلي بلا مفتاح</b><p>أسئلة كتابك و«اشرح لي» تحتاج إلى مفتاح Gemini مجاني تضيفه مرة واحدة.</p><a href="https://aistudio.google.com/apikey">طريقة الحصول عليه</a></div></div>
+  <div class="bar"><a class="help ar" href="https://ibnkabed-support.pages.dev/?app=revisal-desktop&amp;lang=ar" target="_blank" rel="noopener" aria-label="الدعم الفني"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2-3.2A8 8 0 1 1 21 12z"/><path d="M9 10h8M9 14h5"/></svg><span>الدعم الفني</span></a><a class="help en" href="https://ibnkabed-support.pages.dev/?app=revisal-desktop&amp;lang=en" target="_blank" rel="noopener" aria-label="Support"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2-3.2A8 8 0 1 1 21 12z"/><path d="M9 10h8M9 14h5"/></svg><span>Support</span></a></div>
+  <div class="app"><img src="img/revisal-desktop.png" alt=""><div><b>Revisal Desktop</b><span><span class="ar">للطالب</span><span class="en">For the student</span></span></div></div>
+  <h1><span class="ar">اختبر نفسك قبل يوم الاختبار</span><span class="en">Test yourself before the test day</span></h1>
+  <p class="lead"><span class="ar">أسئلة القدرات والتحصيلي جاهزة بلا إنترنت، واختبارات من كتابك أو ملخصك، مع شرح يبدأ من خطئك أنت.</span><span class="en">Qudurat and Tahsili questions ready offline, and tests from your own book or notes, explained from the mistake you made. In Arabic.</span></p>
+  <div class="dl"><a href="https://github.com/ibnkabed/revisal-desktop/releases/latest/download/Revisal-Desktop.exe"><span class="ar">تنزيل لنظام Windows</span><span class="en">Download for Windows</span><small><span class="ar">Windows 10 أو 11</span><span class="en">Windows 10 or 11</span></small></a><a href="https://github.com/ibnkabed/revisal-desktop/releases/latest/download/Revisal-Desktop-Mac.dmg"><span class="ar">تنزيل لنظام Mac</span><span class="en">Download for Mac</span><small><span class="ar">بمعالج Apple</span><span class="en">Apple silicon</span></small></a></div>
+  <div class="mate"><div><b><span class="ar">القدرات والتحصيلي بلا مفتاح</span><span class="en">Qudurat and Tahsili need no key</span></b><p><span class="ar">أسئلة كتابك و«اشرح لي» تحتاج إلى مفتاح Gemini مجاني تضيفه مرة واحدة.</span><span class="en">Questions from your book and “Explain to me” need a free Gemini key, added once.</span></p><a href="https://aistudio.google.com/apikey"><span class="ar">طريقة الحصول عليه</span><span class="en">How to get one</span></a></div></div>
   <img class="shot" src="img/revisal-1.png" alt="القدرات في Revisal Desktop">
  </div>
 </div>
 
 <div class="row">
- <div class="t"><h2>ما يفعله للمعلم</h2><ul>
-  <li><b>أسئلة من كتابك</b><span>تختار الصفحات، ويكتب الأسئلة بمفتاحك المجاني.</span></li>
-  <li><b>ورقة تصحّح نفسها</b><span>دوائر الإجابة بجانب الخيارات، أو ورقة إجابة منفصلة.</span></li>
-  <li><b>مهارات الفصل</b><span>أي مهارة ضعف فيها الفصل، ومن يحتاج إلى متابعة أولًا.</span></li>
-  <li><b>طلابك من نور</b><span>يقرأ ملف Excel الذي يصدّره النظام.</span></li></ul></div>
- <div class="s"><h2>ما يفعله للطالب</h2><ul>
-  <li><b>القدرات: 4,007 أسئلة</b><span>لفظي وكمي، ولا يتكرر سؤال حتى تمر عليها كلها.</span></li>
-  <li><b>التحصيلي: 2,004 أسئلة</b><span>الرياضيات والفيزياء والكيمياء والأحياء.</span></li>
-  <li><b>المنهج والملخصات</b><span>تضيف كتابك حتى 300 ميجا، وتختبر نفسك في كل وحدة.</span></li>
-  <li><b>مهاراتي</b><span>يعرض أضعف مهاراتك أولًا، وتراجعها وحدها بضغطة.</span></li></ul></div>
+ <div class="t"><h2><span class="ar">ما يفعله للمعلم</span><span class="en">What it does for the teacher</span></h2><ul>
+  <li><b><span class="ar">أسئلة من كتابك</span><span class="en">Questions from your book</span></b><span><span class="ar">تختار الصفحات، ويكتب الأسئلة بمفتاحك المجاني.</span><span class="en">You choose the pages, and it writes the questions with your free key.</span></span></li>
+  <li><b><span class="ar">ورقة تصحّح نفسها</span><span class="en">A paper that grades itself</span></b><span><span class="ar">دوائر الإجابة بجانب الخيارات، أو ورقة إجابة منفصلة.</span><span class="en">Answer circles beside the options, or a separate answer sheet.</span></span></li>
+  <li><b><span class="ar">مهارات الفصل</span><span class="en">The class’s skills</span></b><span><span class="ar">أي مهارة ضعف فيها الفصل، ومن يحتاج إلى متابعة أولًا.</span><span class="en">Which skill the class is weak in, and who needs you first.</span></span></li>
+  <li><b><span class="ar">طلابك من نور</span><span class="en">Your students from Noor</span></b><span><span class="ar">يقرأ ملف Excel الذي يصدّره النظام.</span><span class="en">It reads the Excel file that the Noor school system exports.</span></span></li></ul></div>
+ <div class="s"><h2><span class="ar">ما يفعله للطالب</span><span class="en">What it does for the student</span></h2><ul>
+  <li><b><span class="ar">القدرات: 4,007 أسئلة</span><span class="en">Qudurat: 4,007 questions</span></b><span><span class="ar">لفظي وكمي، ولا يتكرر سؤال حتى تمر عليها كلها.</span><span class="en">Verbal and quantitative, and none repeats until you have seen them all.</span></span></li>
+  <li><b><span class="ar">التحصيلي: 2,004 أسئلة</span><span class="en">Tahsili: 2,004 questions</span></b><span><span class="ar">الرياضيات والفيزياء والكيمياء والأحياء.</span><span class="en">Mathematics, physics, chemistry and biology.</span></span></li>
+  <li><b><span class="ar">المنهج والملخصات</span><span class="en">Textbooks and notes</span></b><span><span class="ar">تضيف كتابك حتى 300 ميجا، وتختبر نفسك في كل وحدة.</span><span class="en">Add your book, up to 300 MB, and test yourself on each unit.</span></span></li>
+  <li><b><span class="ar">مهاراتي</span><span class="en">My skills</span></b><span><span class="ar">يعرض أضعف مهاراتك أولًا، وتراجعها وحدها بضغطة.</span><span class="en">Your weakest skills come first, and one press reviews them alone.</span></span></li></ul></div>
 </div>
 
 <div class="row">
- <div class="t"><div class="two"><img src="img/gradal-19.png" alt="تعديل أسئلة الاختبار"><img src="img/gradal-28.png" alt="أولوية المتابعة"></div></div>
+ <div class="t"><div class="two"><img class="ar" src="img/gradal-19.png" alt="تعديل أسئلة الاختبار"><img class="en" loading="lazy" src="img/en-pc-questions.webp" width="920" height="1280" alt="Editing a test’s questions"><img class="ar" src="img/gradal-28.png" alt="أولوية المتابعة"><img class="en" loading="lazy" src="img/en-pc-priority.webp" width="920" height="1280" alt="Who needs you first"></div></div>
  <div class="s"><div class="two"><img src="img/revisal-3.png" alt="الإجابة الصحيحة وشرحها"><img src="img/revisal-6.png" alt="مهاراتي"></div></div>
 </div>
 
 <div class="row">
- <div class="t"><div class="box"><div class="ph"><img src="img/gradal.png" alt=""><div><h2>تفضّل العمل من جوالك وحده؟</h2><p>Gradal للجوال يعدّ الاختبار ويصحّحه بالكاميرا بلا كمبيوتر.</p></div></div><a href="https://downloadal.pages.dev/#gradal">نسخة iPhone وAndroid</a></div></div>
- <div class="s"><div class="box"><div class="ph"><img src="img/revisal.png" alt=""><div><h2>تريد المراجعة من جوالك؟</h2><p>Revisal للجوال فيه القدرات والتحصيلي والمنهج نفسها.</p></div></div><a href="https://downloadal.pages.dev/#revisal">نسخة iPhone وAndroid</a></div></div>
+ <div class="t"><div class="box"><div class="ph"><img src="img/gradal.png" alt=""><div><h2><span class="ar">تفضّل العمل من جوالك وحده؟</span><span class="en">Prefer to work from your phone alone?</span></h2><p><span class="ar">Gradal للجوال يعدّ الاختبار ويصحّحه بالكاميرا بلا كمبيوتر.</span><span class="en">Gradal for phones makes the test and grades it with the camera, with no computer.</span></p></div></div><a href="https://downloadal.pages.dev/#gradal"><span class="ar">نسخة iPhone وAndroid</span><span class="en">For iPhone and Android</span></a></div></div>
+ <div class="s"><div class="box"><div class="ph"><img src="img/revisal.png" alt=""><div><h2><span class="ar">تريد المراجعة من جوالك؟</span><span class="en">Want to review on your phone?</span></h2><p><span class="ar">Revisal للجوال فيه القدرات والتحصيلي والمنهج نفسها.</span><span class="en">Revisal for phones has the same Qudurat, Tahsili and textbook tests.</span></p></div></div><a href="https://downloadal.pages.dev/#revisal"><span class="ar">نسخة iPhone وAndroid</span><span class="en">For iPhone and Android</span></a></div></div>
 </div>
 
 <div class="row">
- <div class="t"><h2>أول تشغيل</h2><ol><li><b>Windows:</b> إن ظهر تحذير، فاختر «مزيد من المعلومات» ثم «التشغيل على أي حال».</li><li><b>Mac:</b> من الإعدادات، ثم الخصوصية والأمان، اختر «فتح على أي حال».</li></ol></div>
- <div class="s"><h2>أول تشغيل</h2><ol><li><b>Windows:</b> إن ظهر تحذير، فاختر «مزيد من المعلومات» ثم «التشغيل على أي حال».</li><li><b>Mac:</b> من الإعدادات، ثم الخصوصية والأمان، اختر «فتح على أي حال».</li></ol></div>
+ <div class="t"><h2><span class="ar">أول تشغيل</span><span class="en">The first time you open it</span></h2><ol><li><b>Windows:</b> <span class="ar">إن ظهر تحذير، فاختر «مزيد من المعلومات» ثم «التشغيل على أي حال».</span><span class="en">if a warning appears, choose More info, then Run anyway.</span></li><li><b>Mac:</b> <span class="ar">من الإعدادات، ثم الخصوصية والأمان، اختر «فتح على أي حال».</span><span class="en">in System Settings › Privacy &amp; Security, choose Open Anyway.</span></li></ol></div>
+ <div class="s"><h2><span class="ar">أول تشغيل</span><span class="en">The first time you open it</span></h2><ol><li><b>Windows:</b> <span class="ar">إن ظهر تحذير، فاختر «مزيد من المعلومات» ثم «التشغيل على أي حال».</span><span class="en">if a warning appears, choose More info, then Run anyway.</span></li><li><b>Mac:</b> <span class="ar">من الإعدادات، ثم الخصوصية والأمان، اختر «فتح على أي حال».</span><span class="en">in System Settings › Privacy &amp; Security, choose Open Anyway.</span></li></ol></div>
 </div>
 
 <div class="row foot">
- <div class="t"><p>مجاني ومفتوح المصدر، بلا حساب ولا إعلانات. <a href="https://github.com/ibnkabed/gradal-desktop">Gradal Desktop على GitHub</a> · <a href="https://ibnkabed-support.pages.dev/?app=gradal-desktop&amp;lang=ar" target="_blank" rel="noopener" style="color:inherit">الدعم الفني</a></p></div>
- <div class="s"><p>مجاني ومفتوح المصدر، بلا حساب ولا إعلانات. <a href="https://github.com/ibnkabed/revisal-desktop">Revisal Desktop على GitHub</a> · <a href="https://ibnkabed-support.pages.dev/?app=revisal-desktop&amp;lang=ar" target="_blank" rel="noopener" style="color:inherit">الدعم الفني</a><br><bdi dir="ltr">Copyright (c) 2026 IbnKabed</bdi></p></div>
+ <div class="t"><p><span class="ar">مجاني ومفتوح المصدر، بلا حساب ولا إعلانات.</span><span class="en">Free and open source, with no account and no ads.</span> <a href="https://github.com/ibnkabed/gradal-desktop"><span class="ar">Gradal Desktop على GitHub</span><span class="en">Gradal Desktop on GitHub</span></a> · <a class="ar" href="https://ibnkabed-support.pages.dev/?app=gradal-desktop&amp;lang=ar" target="_blank" rel="noopener" style="color:inherit">الدعم الفني</a><a class="en" href="https://ibnkabed-support.pages.dev/?app=gradal-desktop&amp;lang=en" target="_blank" rel="noopener" style="color:inherit">Support</a></p></div>
+ <div class="s"><p><span class="ar">مجاني ومفتوح المصدر، بلا حساب ولا إعلانات.</span><span class="en">Free and open source, with no account and no ads.</span> <a href="https://github.com/ibnkabed/revisal-desktop"><span class="ar">Revisal Desktop على GitHub</span><span class="en">Revisal Desktop on GitHub</span></a> · <a class="ar" href="https://ibnkabed-support.pages.dev/?app=revisal-desktop&amp;lang=ar" target="_blank" rel="noopener" style="color:inherit">الدعم الفني</a><a class="en" href="https://ibnkabed-support.pages.dev/?app=revisal-desktop&amp;lang=en" target="_blank" rel="noopener" style="color:inherit">Support</a><br><bdi dir="ltr">Copyright (c) 2026 IbnKabed</bdi></p></div>
 </div>
 </main>
 </body></html>
