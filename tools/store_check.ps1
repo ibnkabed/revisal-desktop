@@ -34,7 +34,7 @@ Get-Content "$data\selftest.json" | Tee-Object "$Out\selftest.json"
 if (-not (Get-Content "$data\selftest.json" -Raw | ConvertFrom-Json).ok) { throw 'the check inside the package failed' }
 
 # The window, opened as the Start menu opens it.
-python tools/flyout_check.py 'Revisal Desktop' $Out -- explorer.exe "shell:AppsFolder\$family!RevisalDesktop"
+python tools/flyout_check.py 'Revisal' $Out -- explorer.exe "shell:AppsFolder\$family!RevisalDesktop"
 $window = $LASTEXITCODE
 Copy-Item "$data\logs\*" $Out -ErrorAction SilentlyContinue
 $running = Get-Process Revisal-Desktop -ErrorAction SilentlyContinue

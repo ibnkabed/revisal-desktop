@@ -13,7 +13,7 @@ import time
 import uuid
 from ctypes import wintypes
 
-from .paths import APP_NAME, DATA
+from .paths import DATA, TITLE
 
 log = logging.getLogger("rd.flyout")
 
@@ -26,7 +26,7 @@ OFFSCREEN = -20000            # where the window waits, unseen, while its page l
 
 
 def file_types(kind: str) -> tuple[str, ...]:
-    return ("PDF (*.pdf)",) if kind == "pdf" else ("Revisal Desktop (*.revisal)",)
+    return ("PDF (*.pdf)",) if kind == "pdf" else (f"{TITLE} (*.revisal)",)
 
 
 if sys.platform == "win32":       # the Mac window takes file_types from this module
@@ -134,7 +134,7 @@ class Flyout:
         webview.settings["OPEN_EXTERNAL_LINKS_IN_BROWSER"] = True
         webview.settings["ALLOW_DOWNLOADS"] = False
         self.window = webview.create_window(
-            APP_NAME, self.url, width=WIDTH, height=HEIGHT, frameless=True, easy_drag=False,
+            TITLE, self.url, width=WIDTH, height=HEIGHT, frameless=True, easy_drag=False,
             x=OFFSCREEN, y=OFFSCREEN, on_top=True, resizable=False, shadow=True, text_select=True, background_color="#0c1311")
         self.window.events.closing += self._on_closing
         webview.start(self._after_start, storage_path=str(DATA / "webview"), private_mode=False)

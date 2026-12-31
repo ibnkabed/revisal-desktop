@@ -11,7 +11,7 @@ from pathlib import Path
 from .errors import UserError
 from .store import readable
 
-NOT_BACKUP = "ليس هذا ملف نسخة احتياطية من Revisal Desktop"
+NOT_BACKUP = "ليس هذا ملف نسخة احتياطية من البرنامج"
 NAME = re.compile(r"^(revisal\.json|books/[0-9a-f]{16}\.pdf|texts/[0-9a-f-]+(\.pages|-p\d+)?\.txt)$")
 
 

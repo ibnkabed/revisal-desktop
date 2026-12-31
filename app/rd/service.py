@@ -10,7 +10,7 @@ from pathlib import Path
 
 from . import ai as ai_module, backup, bank, books, maker, rules, skills
 from .errors import Cancelled, UserError
-from .paths import BANK, REPO, SUPPORT, VERSION
+from .paths import BANK, REPO, SUPPORT, TITLE, VERSION
 
 log = logging.getLogger("rd.service")
 
@@ -102,7 +102,7 @@ class Service:
                     sections.append({**section, "total": len(ids), "seen": sum(i in seen for i in ids)})
                 tracks[track] = {"name": name, "total": len(file["questions"]), "sections": sections}
             return {
-                "version": VERSION, "banks": tracks, "settings": s.settings, "prefs": s.data["prefs"], "notice": s.notice,
+                "version": VERSION, "title": TITLE, "banks": tracks, "settings": s.settings, "prefs": s.data["prefs"], "notice": s.notice,
                 "canAutostart": self.autostart is not None, "job": self.job.state, "ai": self.ai.view(),
                 "limits": {"bank": rules.BANK_MAX, "book": rules.BOOK_MAX, "unit": 30, "pass": skills.PASS},
                 "books": [{**{k: b[k] for k in ("id", "name", "subject", "grade", "pages", "size")},

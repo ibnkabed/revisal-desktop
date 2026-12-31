@@ -11,7 +11,11 @@ import os
 import sys
 from pathlib import Path
 
+from . import package
+
 APP_NAME = "Revisal Desktop"
+# The name the student sees: the copy from Microsoft Store is called Revisal there.
+TITLE = "Revisal" if package.installed() else APP_NAME
 VERSION = "1.0.6"
 APP_ID = "IbnKabed.RevisalDesktop"
 REPO = "https://github.com/ibnkabed/revisal-desktop"

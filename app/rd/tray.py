@@ -13,7 +13,7 @@ import uuid
 from PIL import Image, ImageDraw
 
 from . import package
-from .paths import APP_NAME, ASSETS
+from .paths import ASSETS, TITLE
 
 log = logging.getLogger("rd.tray")
 
@@ -72,7 +72,7 @@ class Tray:
         self.icon = None
 
     def entries(self):
-        return [(f"فتح {APP_NAME}", self.on_open), (None, None), (f"إغلاق {APP_NAME}", self.on_stop)]
+        return [(f"فتح {TITLE}", self.on_open), (None, None), (f"إغلاق {TITLE}", self.on_stop)]
 
     def start(self) -> bool:
         import pystray
@@ -81,7 +81,7 @@ class Tray:
             return pystray.MenuItem(label, lambda icon, _: threading.Thread(target=handler, daemon=True).start(), default=(i == 0))
         items = [pystray.Menu.SEPARATOR if label is None else item(i, label, handler) for i, (label, handler) in enumerate(self.entries())]
         try:
-            self.icon = _icon_class(pystray)("revisal-desktop", tray_image(), APP_NAME, pystray.Menu(*items))
+            self.icon = _icon_class(pystray)("revisal-desktop", tray_image(), TITLE, pystray.Menu(*items))
         except Exception as error:  # noqa: BLE001
             log.warning("tray create failed: %s", error)
             return False

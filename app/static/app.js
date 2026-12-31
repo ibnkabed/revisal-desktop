@@ -287,8 +287,8 @@ const V = {
       : `<button class="b" data-a="keyPage">${icon("link")}افتح صفحة المفتاح</button>${field("المفتاح", "key", p.key || "", `type="password" dir="ltr" autocomplete="off" spellcheck="false" placeholder="الصق المفتاح هنا"`)}${p.problem ? `<div class="panel bad" style="flex:none">${esc(p.problem)}</div>` : ""}<button class="b p" data-a="link" ${p.busy ? "disabled" : ""}>${p.busy ? `<div class="spin s"></div>أتحقق من المفتاح…` : "اربط"}</button>`)};
   },
   about() {
-    return {title: "عن البرنامج", html: `<div class="empty"><img src="/static/logo.png" width="84" height="84" alt="" style="border-radius:20px"><b style="font-size:20px" dir="ltr">Revisal Desktop</b><span>النسخة ${S.version}</span><span>مجاني ومفتوح المصدر. يراجع معك القدرات والتحصيلي من بنكين كاملين بلا إنترنت، وأي منهج بأسئلة يكتبها الذكاء الاصطناعي من كتابك أو ملخصك.</span>
-      <button class="b" data-a="repo">${icon("link")}<span dir="ltr">Revisal Desktop</span> على GitHub</button><span dir="ltr" class="m">Copyright (c) 2026 IbnKabed</span></div>`};
+    return {title: "عن البرنامج", html: `<div class="empty"><img src="/static/logo.png" width="84" height="84" alt="" style="border-radius:20px"><b style="font-size:20px" dir="ltr">${esc(S.title)}</b><span>النسخة ${S.version}</span><span>مجاني ومفتوح المصدر. يراجع معك القدرات والتحصيلي من بنكين كاملين بلا إنترنت، وأي منهج بأسئلة يكتبها الذكاء الاصطناعي من كتابك أو ملخصك.</span>
+      <button class="b" data-a="repo">${icon("link")}<span>صفحة البرنامج على GitHub</span></button><span dir="ltr" class="m">Copyright (c) 2026 IbnKabed</span></div>`};
   },
 };
 
