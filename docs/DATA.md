@@ -2,6 +2,7 @@
 
 Everything is in one folder of your own account: `%LOCALAPPDATA%\Revisal Desktop` on Windows,
 `~/Library/Application Support/Revisal Desktop` on Mac.
+The Microsoft Store copy keeps it inside its own package folder, and Windows deletes it when the app is removed.
 
 | Item | What it holds |
 |---|---|

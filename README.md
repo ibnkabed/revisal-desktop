@@ -46,6 +46,7 @@
 
 - `app/` البرنامج نفسه (Python)، و`app/bank/` البنكان، و`mac/` نافذة Mac وبناؤها، و`site/` صفحة School Desktop، و`tools/` البناء والفحص.
 - البناء على Windows: `python tools/build_windows.py`. وعلى Mac: `python mac/build.py`. والاختبارات: `python -m pytest app/tests`.
+- حزمة Microsoft Store: `python tools/build_store.py` (ملفاتها في `store/`)، وتُبنى وتُثبّت وتُفحص في `.github/workflows/store.yml`.
 - الصفحة ببيانات مخترعة في المتصفح: `python tools/demo.py`، وتصوير كل شاشاتها وفحصها: `python tools/shots.py <folder>`.
 
 ## الدعم الفني
