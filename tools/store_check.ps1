@@ -10,8 +10,8 @@ $trial = Join-Path $env:RUNNER_TEMP 'trial.msix'
 Copy-Item $Package $trial
 $cert = New-SelfSignedCertificate -Type Custom -Subject $publisher -KeyUsage DigitalSignature -CertStoreLocation Cert:\CurrentUser\My -TextExtension '2.5.29.37={text}1.3.6.1.5.5.7.3.3', '2.5.29.19={text}'
 $file = Join-Path $env:RUNNER_TEMP 'trial.cer'
-Export-Certificate $cert -FilePath $file | Out-Null
-Import-Certificate $file -CertStoreLocation Cert:\LocalMachine\TrustedPeople | Out-Null
+Export-Certificate -Cert $cert -FilePath $file | Out-Null
+Import-Certificate -FilePath $file -CertStoreLocation Cert:\LocalMachine\TrustedPeople | Out-Null
 & $bin.FullName sign /fd SHA256 /sha1 $cert.Thumbprint $trial
 if ($LASTEXITCODE) { throw 'signing failed' }
 Import-Module Appx -UseWindowsPowerShell -WarningAction SilentlyContinue
