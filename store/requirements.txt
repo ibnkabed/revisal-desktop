@@ -1,0 +1,2 @@
+winrt-Windows.ApplicationModel
+winrt-Windows.Foundation

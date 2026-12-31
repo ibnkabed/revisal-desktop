@@ -12,13 +12,14 @@ import uuid
 
 from PIL import Image, ImageDraw
 
+from . import package
 from .paths import APP_NAME, ASSETS
 
 log = logging.getLogger("rd.tray")
 
 TRAY_SIZE = 48
 # the app's own tray identity; never reuse elsewhere. Development runs pass a throwaway one.
-ICON_GUID = os.environ.get("REVISAL_TRAY_GUID") or "9adc8f29-c928-45a1-92e8-7b2071d9caee"
+ICON_GUID = os.environ.get("REVISAL_TRAY_GUID") or (package.tray_guid() if package.installed() else "") or "9adc8f29-c928-45a1-92e8-7b2071d9caee"
 NIF_GUID = 0x20
 NIM_ADD, NIM_DELETE = 0, 2
 MARK = ASSETS / "tray-mark.png"

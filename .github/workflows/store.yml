@@ -1,0 +1,53 @@
+name: Store package
+
+# Builds the Microsoft Store package (unsigned: Microsoft signs it), installs it on a Windows machine and checks the
+# installed app there, then runs Microsoft's own certification kit on it.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["store-check*"]
+
+jobs:
+  store:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the Python packages
+        run: python -m pip install -r app/requirements.txt -r app/requirements-dev.txt -r store/requirements.txt pyinstaller
+      - name: Run the tests
+        working-directory: app
+        run: python -m pytest -q tests
+      - name: Build the package
+        run: python tools/build_store.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Revisal-Desktop-Store
+          path: dist/store
+          if-no-files-found: error
+      - name: Install it and check the installed app
+        shell: pwsh
+        run: pwsh tools/store_check.ps1 (Get-Item dist/store/*.msix).FullName "${{ runner.temp }}/store"
+      - name: Microsoft's certification kit
+        if: ${{ !cancelled() }}
+        shell: pwsh
+        run: |
+          $kit = 'C:\Program Files (x86)\Windows Kits\10\App Certification Kit\appcert.exe'
+          if (-not (Test-Path $kit)) { '::warning::The certification kit is not on this machine'; exit 0 }
+          $package = Join-Path $env:RUNNER_TEMP 'trial.msix'
+          $report = "${{ runner.temp }}/store/certification.xml"
+          & $kit reset
+          & $kit test -appxpackagepath $package -reportoutputpath $report
+          if (-not (Test-Path $report)) { '::warning::The kit wrote no report'; exit 0 }
+          [xml]$x = Get-Content $report
+          "overall: $($x.REPORT.OVERALL_RESULT)"
+          $x.SelectNodes('//TEST') | ForEach-Object { "$($_.RESULT.InnerText)  $($_.OPTIONAL)  $($_.NAME)"; if ($_.RESULT.InnerText -ne 'PASS') { $_.MESSAGES.MESSAGE.TEXT | Select-Object -First 8 } }
+          exit 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: store-check
+          path: ${{ runner.temp }}/store

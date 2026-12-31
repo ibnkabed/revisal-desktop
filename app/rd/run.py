@@ -64,7 +64,7 @@ class Local:
         SESSION.unlink(missing_ok=True)
 
 
-def selftest(*modules: str) -> int:
+def selftest(*modules: str, extra=None) -> int:
     """Takes a review from each bank, reads a real PDF and reaches a provider, with the parts inside the built app."""
     import importlib
     import tempfile
@@ -97,6 +97,8 @@ def selftest(*modules: str) -> int:
                 except AIError as error:
                     assert "المفتاح" in str(error), str(error)
                 result["online"] = True
+        if extra:
+            result["extra"] = extra()
         result["keys"], result["providers"] = keys.backend(), len(ai.PROVIDERS)
     except Exception as error:  # noqa: BLE001
         import traceback

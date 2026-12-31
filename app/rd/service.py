@@ -271,7 +271,12 @@ class Service:
                     self.store.settings[key] = body[key]
             self.store.save()
         if self.autostart and "autostart" in body:
-            self.autostart(self.store.settings["autostart"])
+            wanted = self.store.settings["autostart"]
+            if self.autostart(wanted) is False and wanted:
+                with self.store.lock:
+                    self.store.settings["autostart"] = False
+                    self.store.save()
+                raise UserError("أوقفته من إعدادات Windows. شغّله من هناك: التطبيقات، ثم بدء التشغيل")
         return {"ok": True}
 
     def do_ai_link(self, body):

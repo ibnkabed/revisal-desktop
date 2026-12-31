@@ -7,6 +7,6 @@
       ["tools/version_info.txt", "'FileVersion', '([^']+)'"],
       ["tools/version_info.txt", "'ProductVersion', '([^']+)'"]
     ],
-    "paths": ["app", "mac", "tools/build_windows.py", "tools/version_info.txt"]
+    "paths": ["app", "mac", "tools/build_windows.py", "tools/version_info.txt", "tools/build_store.py", "store"]
   }
 }
